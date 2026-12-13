@@ -153,3 +153,14 @@ if (langSelect) {
   applyLang(saved);
   langSelect.addEventListener('change', () => applyLang(langSelect.value));
 }
+
+
+// Lead-source tracking: remember the first landing page and referrer for the inquiry form
+(function () {
+  try {
+    if (!sessionStorage.getItem('lead_landing')) {
+      sessionStorage.setItem('lead_landing', location.pathname + location.search);
+      sessionStorage.setItem('lead_referrer', document.referrer || 'direct');
+    }
+  } catch (e) {}
+})();
