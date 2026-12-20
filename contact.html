@@ -26,6 +26,9 @@
 </script>
 
 <link rel="stylesheet" href="css/style.css"><link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8MHTF4QBJ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q8MHTF4QBJ');</script>
 </head>
 <body>
 <div class="topbar"><span class="topbar-email">marketing@foodcycler-manufacturer.top</span></div>
@@ -35,7 +38,7 @@
   <div class="container">
     <span class="eyebrow">Get in Touch</span>
     <h1 class="h1 text-white">Contact Shihao — Electric Kitchen Composter<br>Manufacturer &amp; OEM/ODM Factory</h1>
-    <p>Submit a B2B inquiry to Shihao Intelligent Technology — specialist <strong>electric food-waste composter manufacturer</strong> in Foshan, China. We respond to all qualified inquiries within 24 hours. Sample for testing: 7 working days. Mass production on existing tooling: 30 days.</p>
+    <p>Submit a B2B inquiry to Shihao Intelligent Technology — specialist <strong>electric food-waste composter manufacturer</strong> in Foshan, China. We respond to all qualified inquiries within 24 hours. Samples within 7 working days. Mass production: 35 days.</p>
   </div>
 </section>
 
@@ -55,9 +58,9 @@
         <div style="margin-bottom:32px;">
           <h3 style="font-family:var(--font-d);font-size:20px;color:var(--navy);">Lead Times</h3>
           <ul style="list-style:none; padding-left:0;">
-            <li>✅ Sample for testing: <strong>7 working days</strong></li>
-          <li>✅ Mass production on existing tooling: <strong>30 days</strong></li>
-          <li>✅ New mold / ODM prototype: 45–60 days</li>
+            <li>✅ Samples: <strong>within 7 working days</strong></li>
+          <li>✅ Mass production: <strong>35 days</strong></li>
+          <li>✅ New mold / ODM, development to mass production: 45–60 days</li>
           <li>✅ Other mass-production schedules: confirmed per order</li>
           </ul>
         </div>
@@ -217,6 +220,7 @@ document.getElementById('inquiry-form').addEventListener('submit', function(e) {
         // no-cors 无法读取响应，但请求已发出
         document.getElementById('form-container').style.display = 'none';
         document.getElementById('success-message').style.display = 'block';
+        if (window.gtag) { gtag('event', 'generate_lead', { form_name: 'inquiry', target_market: document.getElementById('q-market').value, quantity_band: document.getElementById('q-qty').value }); }
     })
     .catch(error => {
         alert('Network error. Please try again or contact us directly by email.');
