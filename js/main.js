@@ -164,3 +164,43 @@ if (langSelect) {
     }
   } catch (e) {}
 })();
+
+
+// Cookie notice: a small, non-blocking bar shown to visitors whose timezone is in Europe.
+// Analytics consent is denied by default for EEA/UK/CH (see the Google tag snippet in each page head).
+(function () {
+  function stored() { try { return localStorage.getItem('cookie_consent'); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem('cookie_consent', v); } catch (e) {} }
+  function apply(v) { if (typeof gtag === 'function') { gtag('consent', 'update', { analytics_storage: v }); } }
+  function isEurope() {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return /^Europe\//.test(tz) || ['Atlantic/Reykjavik', 'Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores'].indexOf(tz) !== -1;
+    } catch (e) { return false; }
+  }
+  function show() {
+    if (document.getElementById('cookie-bar')) { return; }
+    var bar = document.createElement('div');
+    bar.id = 'cookie-bar';
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', 'Cookie notice');
+    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0a1a2f;color:#fff;padding:12px 20px;font-size:13px;line-height:1.5;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;';
+    var msg = document.createElement('span');
+    msg.innerHTML = 'We use analytics cookies to understand how visitors use this site. <a href="/privacy.html" style="color:#8ec5ff;">Privacy &amp; cookies</a>';
+    var yes = document.createElement('button');
+    yes.type = 'button'; yes.textContent = 'Accept';
+    yes.style.cssText = 'background:#1f6fd6;color:#fff;border:0;padding:8px 18px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;';
+    var no = document.createElement('button');
+    no.type = 'button'; no.textContent = 'Decline';
+    no.style.cssText = 'background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:8px 18px;border-radius:4px;cursor:pointer;font-size:13px;';
+    yes.addEventListener('click', function () { save('granted'); apply('granted'); bar.remove(); });
+    no.addEventListener('click', function () { save('denied'); apply('denied'); bar.remove(); });
+    bar.appendChild(msg); bar.appendChild(yes); bar.appendChild(no);
+    document.body.appendChild(bar);
+  }
+  window.openCookieSettings = function () {
+    try { localStorage.removeItem('cookie_consent'); } catch (e) {}
+    show();
+  };
+  document.addEventListener('DOMContentLoaded', function () { if (!stored() && isEurope()) { show(); } });
+})();
